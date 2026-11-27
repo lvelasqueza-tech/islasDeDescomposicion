@@ -9,10 +9,13 @@
 <body>
   <header class="site-header">
     <a class="logo" href="index.html">Islas de Descomposición</a>
-    <nav aria-label="Principal">
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
+      <span class="menu-icon" aria-hidden="true"><span class="menu-icon__middle"></span></span>
+    </button>
+    <nav id="primary-navigation" class="site-nav" aria-label="Principal">
       <ul>
         <li><a href="index.html#texto">Texto</a></li>
-        <li><a href="index.html#sliders">Sliders</a></li>
+        <li><a href="index.html#el-suelo">El suelo</a></li>
         <li><a href="contacto.html" aria-current="page">Contacto</a></li>
       </ul>
     </nav>
@@ -39,5 +42,6 @@
   <footer class="site-footer">
     <p>&copy; 2027 Islas de Descomposición</p>
   </footer>
+  <script src="js/menu.js"></script>
 </body>
 </html>

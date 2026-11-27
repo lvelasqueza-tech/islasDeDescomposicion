@@ -62,10 +62,17 @@ requestAnimationFrame(raf);
 const heroLogo = document.querySelector('.hero__logo');
 const headerLogoAncla = document.querySelector('.site-header .logo');
 const sectionProgress = document.querySelector('.section-progress');
+const logoLight = 'recursos/svg/idd-logo-n.svg';
+const logoDark = 'recursos/svg/idd-logo-b.svg';
+const heroInitialY = Number.parseFloat(
+  getComputedStyle(document.documentElement).getPropertyValue('--hero-initial-y'),
+) / 100;
 const distanciaMaxLogo = 500;
+let sectionElements = [];
 let sectionCenters = [];
 let sectionDots = [];
 let sectionWalker;
+let darkThemeStartIndex = -1;
 let walkerStartPosition = 0;
 let walkerTravelDistance = 0;
 let walkerStopTimer;
@@ -78,9 +85,9 @@ function actualizarLogo(scrollActual) {
   // Distancia en px de scroll que dura la transición
   const progreso = Math.min(Math.max(scrollActual / distanciaMaxLogo, 0), 1);
 
-  // Coordenadas iniciales (45% desde arriba)
+  // Coordenadas iniciales según --hero-initial-y
   const inicioX = window.innerWidth * 0.5;
-  const inicioY = window.innerHeight * 0.45;
+  const inicioY = window.innerHeight * heroInitialY;
 
   // Coordenadas finales (centro del espacio .logo en el header)
   const rectDestino = headerLogoAncla.getBoundingClientRect();
@@ -102,10 +109,11 @@ function actualizarLogo(scrollActual) {
 function prepararIndicadorSecciones() {
   if (!sectionProgress) return;
 
-  const secciones = [...document.querySelectorAll('.horizontal main > section')];
-  sectionCenters = secciones.map((seccion) => (
+  sectionElements = [...document.querySelectorAll('.horizontal main > section')];
+  sectionCenters = sectionElements.map((seccion) => (
     seccion.offsetLeft + seccion.offsetWidth / 2
   ));
+  darkThemeStartIndex = sectionElements.findIndex((seccion) => seccion.id === 'el-suelo');
   sectionProgress.replaceChildren();
   const anchoPista = sectionProgress.clientWidth;
   const margenPunto = 8;
@@ -121,8 +129,13 @@ function prepararIndicadorSecciones() {
   }
 
   sectionDots = sectionCenters.map((_, indice) => {
-    const punto = document.createElement('span');
+    const seccion = sectionElements[indice];
+    const etiqueta = seccion.dataset.progressLabel;
+    const punto = document.createElement('a');
     punto.className = 'section-progress__dot';
+    punto.href = `#${seccion.id}`;
+    punto.dataset.progressLabel = etiqueta;
+    punto.setAttribute('aria-label', `Ir a ${etiqueta}`);
     const posicion = sectionCenters.length > 1
       ? walkerStartPosition + walkerTravelDistance * indice / (sectionCenters.length - 1)
       : anchoPista / 2;
@@ -160,8 +173,21 @@ function actualizarIndicadorSecciones(scrollActual = lenis.scroll) {
     }
   }
 
+  const isDarkSection = darkThemeStartIndex >= 0 && indiceActual >= darkThemeStartIndex;
+  document.body.classList.toggle('is-dark-section', isDarkSection);
+  const logoSrc = isDarkSection ? logoDark : logoLight;
+  if (heroLogo && heroLogo.getAttribute('src') !== logoSrc) {
+    heroLogo.setAttribute('src', logoSrc);
+  }
+
   sectionDots.forEach((punto, indice) => {
-    punto.classList.toggle('is-current', indice === indiceActual);
+    const esActual = indice === indiceActual;
+    punto.classList.toggle('is-current', esActual);
+    if (esActual) {
+      punto.setAttribute('aria-current', 'location');
+    } else {
+      punto.removeAttribute('aria-current');
+    }
   });
 }
 
@@ -193,17 +219,3 @@ window.addEventListener('resize', () => {
 });
 window.addEventListener('load', () => actualizarLogo(lenis.scroll));
 actualizarLogo(0);
-
-// --- SWIPERS ---
-['.swiper-1', '.swiper-2', '.swiper-3'].forEach((selector) => {
-  new Swiper(selector, {
-    loop: true,
-    slidesPerView: 1,
-    spaceBetween: 16,
-    pagination: { el: `${selector} .swiper-pagination`, clickable: true },
-    navigation: {
-      nextEl: `${selector} .swiper-button-next`,
-      prevEl: `${selector} .swiper-button-prev`,
-    },
-  });
-});
