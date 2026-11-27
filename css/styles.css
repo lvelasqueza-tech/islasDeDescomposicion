@@ -84,47 +84,42 @@ body {
 
 .horizontal .section-progress {
   position: fixed;
-  left: 0;
+  left: 50%;
   bottom: 2.25rem;
   z-index: 9;
+  width: 70vw;
   height: 20px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  will-change: transform, opacity;
-  transition: opacity .7s ease, visibility 0s linear .7s;
-}
-
-.horizontal .section-progress.is-visible.is-scrolling {
   opacity: 1;
   visibility: visible;
-  transition: opacity .7s ease, visibility 0s;
+  pointer-events: none;
+  transform: translateX(-50%);
 }
 
 .section-progress__line {
   position: absolute;
   top: 50%;
-  height: 2px;
-  background: #fff;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+  height: 1px;
+  background: rgba(255, 255, 255, .7);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .3));
   transform: translateY(-50%);
 }
 
 .section-progress__dot {
   position: absolute;
   top: 50%;
-  width: 16px;
-  height: 16px;
-  border: 2px solid #fff;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, .85);
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+  background: rgba(255, 255, 255, .35);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
   transform: translate(-50%, -50%);
   transition: transform .25s ease;
 }
 
 .section-progress__dot.is-current {
-  transform: translate(-50%, -50%) scale(1.25);
+  background: rgba(255, 255, 255, .85);
+  transform: translate(-50%, -50%) scale(1.15);
 }
 
 .section-progress__walker {
@@ -133,7 +128,8 @@ body {
   width: 80px;
   height: 100px;
   background: url('../recursos/pngs/Madre_Caminante-1.png') center / contain no-repeat;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45));
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .3));
+  opacity: .88;
   transform: translate(-50%, calc(-100% - 14px));
   animation: caminar 1.2s steps(1, end) infinite;
   animation-play-state: paused;
@@ -205,6 +201,7 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
 }
 
 .hero {
+  position: relative;
   max-width: none;
   min-height: 100vh;
   padding-top: 220px;
@@ -217,7 +214,7 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
 
 .hero__logo {
   position: fixed;
-  top: 32%;
+  top: 45%;
   left: 50%;
   width: min(85vw, 600px); /* Tamaño grande inicial en el hero */
   height: auto;
@@ -225,6 +222,19 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
   pointer-events: none;
   transform: translate(-50%, -50%) scale(1);
   will-change: transform, top, left;
+}
+
+.hero__tagline {
+  position: absolute;
+  top: calc(45% + min(13.93vw, 98px) + 1.5rem);
+  left: 50%;
+  width: min(85vw, var(--section-copy-width));
+  margin: 0;
+  color: #1b1b1b;
+  font-size: var(--section-body-size);
+  line-height: 1.4;
+  text-align: center;
+  transform: translateX(-50%);
 }
 
 .hero__svg { width: min(90vw, 800px); height: auto; }
@@ -266,7 +276,7 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  max-width: var(--section-copy-width);
+  max-width: 60ch;
 }
 
 .section-intro-copy p {
@@ -313,7 +323,7 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
 }
 
 .texto-cuerpo p {
-  max-width: var(--section-copy-width);
+  max-width: 60ch;
   margin: 0;
   font-size: var(--section-body-size);
   line-height: var(--section-body-line-height);

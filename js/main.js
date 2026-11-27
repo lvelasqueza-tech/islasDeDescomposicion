@@ -66,6 +66,8 @@ const distanciaMaxLogo = 500;
 let sectionCenters = [];
 let sectionDots = [];
 let sectionWalker;
+let walkerStartPosition = 0;
+let walkerTravelDistance = 0;
 let walkerStopTimer;
 let lastScrollPosition = lenis.scroll;
 let scrollDirection = 1;
@@ -76,9 +78,9 @@ function actualizarLogo(scrollActual) {
   // Distancia en px de scroll que dura la transición
   const progreso = Math.min(Math.max(scrollActual / distanciaMaxLogo, 0), 1);
 
-  // Coordenadas iniciales (centro horizontal, 32% desde arriba)
+  // Coordenadas iniciales (45% desde arriba)
   const inicioX = window.innerWidth * 0.5;
-  const inicioY = window.innerHeight * 0.32;
+  const inicioY = window.innerHeight * 0.45;
 
   // Coordenadas finales (centro del espacio .logo en el header)
   const rectDestino = headerLogoAncla.getBoundingClientRect();
@@ -105,20 +107,26 @@ function prepararIndicadorSecciones() {
     seccion.offsetLeft + seccion.offsetWidth / 2
   ));
   sectionProgress.replaceChildren();
-  sectionProgress.style.width = `${document.documentElement.scrollWidth}px`;
+  const anchoPista = sectionProgress.clientWidth;
+  const margenPunto = 8;
+  walkerStartPosition = margenPunto;
+  walkerTravelDistance = Math.max(anchoPista - margenPunto * 2, 0);
 
   if (sectionCenters.length > 1) {
     const linea = document.createElement('span');
     linea.className = 'section-progress__line';
-    linea.style.left = `${sectionCenters[0]}px`;
-    linea.style.width = `${sectionCenters[sectionCenters.length - 1] - sectionCenters[0]}px`;
+    linea.style.left = `${walkerStartPosition}px`;
+    linea.style.width = `${walkerTravelDistance}px`;
     sectionProgress.append(linea);
   }
 
-  sectionDots = sectionCenters.map((centro) => {
+  sectionDots = sectionCenters.map((_, indice) => {
     const punto = document.createElement('span');
     punto.className = 'section-progress__dot';
-    punto.style.left = `${centro}px`;
+    const posicion = sectionCenters.length > 1
+      ? walkerStartPosition + walkerTravelDistance * indice / (sectionCenters.length - 1)
+      : anchoPista / 2;
+    punto.style.left = `${posicion}px`;
     sectionProgress.append(punto);
     return punto;
   });
@@ -136,11 +144,12 @@ function actualizarIndicadorSecciones(scrollActual = lenis.scroll) {
     lastScrollPosition = scrollActual;
   }
 
-  sectionProgress.style.transform = `translate3d(${-scrollActual}px, 0, 0)`;
-  sectionProgress.classList.toggle('is-visible', scrollActual >= distanciaMaxLogo);
-
   const centroViewport = scrollActual + window.innerWidth / 2;
-  sectionWalker.style.left = `${centroViewport}px`;
+  const distanciaTotal = sectionCenters[sectionCenters.length - 1] - sectionCenters[0];
+  const progreso = distanciaTotal > 0
+    ? Math.min(Math.max(scrollActual / distanciaTotal, 0), 1)
+    : 0;
+  sectionWalker.style.left = `${walkerStartPosition + walkerTravelDistance * progreso}px`;
   sectionWalker.classList.toggle('is-reversed', scrollDirection < 0);
   let indiceActual = 0;
 
