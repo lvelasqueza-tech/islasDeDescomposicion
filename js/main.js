@@ -1,5 +1,5 @@
 const lenis = new Lenis({
-  anchors: true,
+  anchors: { duration: 2 },
   orientation: 'horizontal',
   gestureOrientation: 'both', // la rueda vertical mueve el scroll horizontal
 });
@@ -12,6 +12,12 @@ const backgroundSources = [
 let backgroundImages = [];
 
 function actualizarFondo(scrollActual = lenis.scroll) {
+  if (!backgroundTrack) return;
+
+  backgroundTrack.style.transform = `translate3d(${-scrollActual}px, 0, 0)`;
+}
+
+function prepararFondo(scrollActual = lenis.scroll) {
   if (!backgroundTrack || backgroundImages.length === 0) return;
 
   backgroundTrack.replaceChildren();
@@ -34,7 +40,7 @@ function actualizarFondo(scrollActual = lenis.scroll) {
     indice += 1;
   }
 
-  backgroundTrack.style.transform = `translate3d(${-scrollActual}px, 0, 0)`;
+  actualizarFondo(scrollActual);
 }
 
 if (backgroundTrack) {
@@ -45,7 +51,7 @@ if (backgroundTrack) {
   }))
     .then((imagenes) => {
       backgroundImages = imagenes;
-      actualizarFondo();
+      prepararFondo();
     })
     .catch((error) => {
       console.error('No se pudieron cargar las imágenes del fondo horizontal.', error);
@@ -64,12 +70,17 @@ const headerLogoAncla = document.querySelector('.site-header .logo');
 const sectionProgress = document.querySelector('.section-progress');
 const logoLight = 'recursos/svg/idd-logo-n.svg';
 const logoDark = 'recursos/svg/idd-logo-b.svg';
+const rootStyles = getComputedStyle(document.documentElement);
 const heroInitialY = Number.parseFloat(
-  getComputedStyle(document.documentElement).getPropertyValue('--hero-initial-y'),
+  rootStyles.getPropertyValue('--hero-initial-y'),
 ) / 100;
+const heroYOffset = Number.parseFloat(
+  rootStyles.getPropertyValue('--hero-y-offset'),
+) * Number.parseFloat(rootStyles.fontSize);
 const distanciaMaxLogo = 500;
 let sectionElements = [];
 let sectionCenters = [];
+let sectionTextElements = [];
 let sectionDots = [];
 let sectionWalker;
 let darkThemeStartIndex = -1;
@@ -87,7 +98,7 @@ function actualizarLogo(scrollActual) {
 
   // Coordenadas iniciales según --hero-initial-y
   const inicioX = window.innerWidth * 0.5;
-  const inicioY = window.innerHeight * heroInitialY;
+  const inicioY = window.innerHeight * heroInitialY - heroYOffset;
 
   // Coordenadas finales (centro del espacio .logo en el header)
   const rectDestino = headerLogoAncla.getBoundingClientRect();
@@ -113,6 +124,11 @@ function prepararIndicadorSecciones() {
   sectionCenters = sectionElements.map((seccion) => (
     seccion.offsetLeft + seccion.offsetWidth / 2
   ));
+  sectionTextElements = sectionElements.map((seccion) => [
+    ...seccion.querySelectorAll(
+      '.hero__copy, .texto-cuerpo > p, .section-heading, .section-intro-layout, .soil-design__layout',
+    ),
+  ]);
   darkThemeStartIndex = sectionElements.findIndex((seccion) => seccion.id === 'el-suelo');
   sectionProgress.replaceChildren();
   const anchoPista = sectionProgress.clientWidth;
@@ -130,7 +146,10 @@ function prepararIndicadorSecciones() {
 
   sectionDots = sectionCenters.map((_, indice) => {
     const seccion = sectionElements[indice];
-    const etiqueta = seccion.dataset.progressLabel;
+    const etiqueta = seccion.dataset.progressLabel
+      || seccion.getAttribute('aria-label')
+      || seccion.querySelector('h1, h2')?.textContent.trim()
+      || `Sección ${indice + 1}`;
     const punto = document.createElement('a');
     punto.className = 'section-progress__dot';
     punto.href = `#${seccion.id}`;
@@ -158,6 +177,17 @@ function actualizarIndicadorSecciones(scrollActual = lenis.scroll) {
   }
 
   const centroViewport = scrollActual + window.innerWidth / 2;
+  sectionTextElements.forEach((elementos, indice) => {
+    const posicionRelativa = (centroViewport - sectionCenters[indice]) / window.innerWidth;
+    const progreso = Math.max(0, Math.min(1, 1 - Math.abs(posicionRelativa)));
+    const esTextoEntrante = posicionRelativa * scrollDirection < 0;
+    const opacidad = esTextoEntrante
+      ? 1 - Math.pow(1 - progreso, 3)
+      : Math.pow(progreso, 4);
+    elementos.forEach((elemento) => {
+      elemento.style.opacity = opacidad;
+    });
+  });
   const distanciaTotal = sectionCenters[sectionCenters.length - 1] - sectionCenters[0];
   const progreso = distanciaTotal > 0
     ? Math.min(Math.max(scrollActual / distanciaTotal, 0), 1)
@@ -214,7 +244,7 @@ lenis.on('scroll', ({ scroll }) => {
 window.addEventListener('resize', () => {
   prepararIndicadorSecciones();
   actualizarLogo(lenis.scroll);
-  actualizarFondo();
+  prepararFondo();
   actualizarIndicadorSecciones();
 });
 window.addEventListener('load', () => actualizarLogo(lenis.scroll));
