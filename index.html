@@ -15,13 +15,24 @@
 
   <header class="site-header">
     <a class="logo" href="#inicio"></a>
+    <a class="scroll-hint is-hero" href="#contexto" aria-label="Desliza y descubre cómo tú puedes formar parte de la búsqueda">
+      <span class="scroll-hint__full">Desliza y descubre cómo tú puedes formar parte de la búsqueda</span>
+      <span class="scroll-hint__compact" aria-hidden="true">Desliza</span>
+      <span class="scroll-hint__arrow" aria-hidden="true">→</span>
+    </a>
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
       <span class="menu-icon" aria-hidden="true"><span class="menu-icon__middle"></span></span>
     </button>
     <nav id="primary-navigation" class="site-nav" aria-label="Principal">
       <ul>
-        <li><a href="#antes-de-empezar">Texto</a></li>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#contexto">Contexto</a></li>
+        <li><a href="#antes-de-empezar">Historia</a></li>
         <li><a href="#el-suelo">El suelo</a></li>
+        <li><a href="#seccion-6">Los hongos</a></li>
+        <li><a href="#seccion-7">La vegetación</a></li>
+        <li><a href="#participacion">Participa</a></li>
+        <li><a href="#denuncia">Denuncia</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
@@ -32,7 +43,7 @@
       <img src="recursos/svg/idd-logo-n.svg" alt="Islas de Descomposición" class="hero__logo">
       <div class="hero__copy">
         <p id="hero-title" class="hero__tagline">En México enfrentamos una crisis humanitaria que registra la cifra en constante crecimiento de más de 135.000 personas desaparecidas hasta hoy.</p>
-        <a class="hero__cta" href="#contexto">Y tú puedes participar en la búsqueda <span aria-hidden="true">→</span></a>
+        <span class="hero__cta-placeholder" aria-hidden="true">Desliza y descubre cómo tú puedes formar parte de la búsqueda <span>→</span></span>
       </div>
     </section>
 
@@ -40,10 +51,16 @@
       <p>Los colectivos de búsqueda se han enfrentado a un Estado que desatiende e ignora esta dolorosa emergencia humanitaria y se han visto en la obligación de desarrollar metodologías propias que lleven a la justicia que por tanto tiempo han exigido.</p>
     </section>
 
-    <section id="antes-de-empezar" class="soil-design soil-design--note soil-design--before-start" aria-labelledby="antes-de-empezar-title" data-progress-label="Antes de empezar">
+    <section id="antes-de-empezar" class="soil-design soil-design--note soil-design--before-start" aria-labelledby="antes-de-empezar-title" data-progress-label="Historia">
       <div class="soil-design__layout">
         <header class="soil-design__heading">
-          <h2 id="antes-de-empezar-title" class="soil-design__title">Antes de empezar...</h2>
+          <h2 id="antes-de-empezar-title" class="soil-design__title">
+            <span class="soil-design__title-line--desktop">Mi mamá</span>
+            <span class="soil-design__title-line--desktop">habla con</span>
+            <span class="soil-design__title-line--desktop">la tierra</span>
+            <span class="soil-design__title-line--mobile">Mi mamá habla</span>
+            <span class="soil-design__title-line--mobile">con la tierra</span>
+          </h2>
         </header>
         <div class="soil-design__copy">
           <p class="soil-design__body">No soy yo la protagonista de esta historia.</p>
@@ -53,11 +70,42 @@
       </div>
     </section>
 
-    <section id="el-suelo" class="soil-design soil-design--note" aria-labelledby="soil-title" data-progress-label="El suelo">
+    <section id="el-suelo" class="soil-design soil-design--note soil-design--gallery" aria-labelledby="soil-title" data-progress-label="El suelo">
       <div class="soil-design__layout">
         <header class="soil-design__heading">
-          <h2 id="soil-title" class="soil-design__title">EL<br>SUELO</h2>
+          <h2 id="soil-title" class="soil-design__title">EL <br>SUELO</h2>
           <p class="soil-design__subtitle">Lo primero que cambia</p>
+          <span class="soil-design__rule" aria-hidden="true"></span>
+          <details class="soil-design__gallery">
+            <summary><span><span class="soil-design__opening-question">¿</span>Cómo se ven?</span></summary>
+            <div class="soil-design__gallery-grid" data-lenis-prevent>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de tierra removida">
+                  <img src="recursos/jpgs/suelo/removida-2.JPG" alt="Tierra removida en primer plano" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="La capa expuesta cambia de color y humedad">Tierra removida</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de terreno removido">
+                  <img src="recursos/jpgs/suelo/removida.jpg" alt="Terreno con una zona removida" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Las señales del terreno varían según la época y el clima">Terreno removido</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de tierra húmeda">
+                  <img src="recursos/jpgs/suelo/tierra%20humeda.webp" alt="Textura de tierra con pequeños brotes" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="La tierra de abajo retiene más humedad que la de arriba">Tierra húmeda</button></figcaption>
+              </figure>
+            </div>
+            <div class="soil-design__gallery-viewer" role="region" aria-label="Foto ampliada del suelo" hidden>
+              <button class="soil-design__gallery-back" type="button">← Volver a todas las fotos</button>
+              <figure>
+                <img class="soil-design__gallery-viewer-image" alt="">
+                <figcaption class="soil-design__gallery-viewer-caption"></figcaption>
+              </figure>
+            </div>
+          </details>
         </header>
         <div class="soil-design__copy">
           <blockquote class="soil-design__quote"><p>“Mira, mija, aquí la tierra<br>está más oscura que allá”</p></blockquote>
@@ -67,25 +115,159 @@
       </div>
     </section>
 
-    <section id="seccion-6" class="soil-design soil-design--note" aria-labelledby="fungi-title" data-progress-label="Los hongos">
+    <section id="seccion-6" class="soil-design soil-design--note soil-design--gallery" aria-labelledby="fungi-title" data-progress-label="Los hongos">
       <div class="soil-design__layout">
         <header class="soil-design__heading">
-          <h2 id="fungi-title" class="soil-design__title">LOS<br>HONGOS</h2>
+          <h2 id="fungi-title" class="soil-design__title">LOS <br>HONGOS</h2>
           <p class="soil-design__subtitle">Se encargan de la descomposición</p>
+          <span class="soil-design__rule" aria-hidden="true"></span>
+          <details class="soil-design__gallery">
+            <summary><span><span class="soil-design__opening-question">¿</span>Cómo se ven?</span></summary>
+            <div class="soil-design__gallery-grid" data-lenis-prevent>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Agaricus urinascens">
+                  <img src="recursos/jpgs/saprofitos/Agaricus%20urinascens.%20Sapro%CC%81fito%20-%20prados%20y%20pastizales..jpg" alt="Agaricus urinascens, hongo saprófito de prados y pastizales" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Saprófito de prados y pastizales">Agaricus urinascens</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Auriscalpium vulgare">
+                  <img src="recursos/jpgs/saprofitos/Auriscalpium%20vulgare.%20Sapro%CC%81fito%20pin%CC%83as.jpg" alt="Auriscalpium vulgare, hongo saprófito de piñas" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Saprófito de piñas">Auriscalpium vulgare</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Craterellus lutescens">
+                  <img src="recursos/jpgs/saprofitos/Craterellus%20lutescens.%20Sapro%CC%81fito%20tuberas..jpg" alt="Craterellus lutescens, hongo saprófito" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Saprófito de turberas">Craterellus lutescens</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Panaeolus semiovatus">
+                  <img src="recursos/jpgs/saprofitos/Panaeolus%20semiovatus.%20Sapro%CC%81fito%20excrementos.jpg" alt="Panaeolus semiovatus, hongo saprófito de excrementos" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Saprófito de excrementos">Panaeolus semiovatus</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Schizophyllum commune">
+                  <img src="recursos/jpgs/saprofitos/Schizophyllum%20commune.%20Sapro%CC%81fito%20madera..jpg" alt="Schizophyllum commune, hongo saprófito de madera" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Saprófito de madera">Schizophyllum commune</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto del grupo Ascomycota">
+                  <img src="recursos/jpgs/saprofitos/ascomycota.jpg" alt="Hongo del grupo Ascomycota" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button">Ascomycota</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Cordyceps">
+                  <img src="recursos/jpgs/saprofitos/cordyceps.jpg" alt="Hongo Cordyceps" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button">Cordyceps</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de una colonia de Mucorales">
+                  <img src="recursos/jpgs/saprofitos/mucorales%20copy.jpg" alt="Colonia de hongos Mucorales" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Colonia">Mucorales</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar detalle de hongos Mucorales">
+                  <img src="recursos/jpgs/saprofitos/mucorales.jpg" alt="Detalle de hongos Mucorales" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Detalle">Mucorales</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Geopetalum carbonarius">
+                  <img src="recursos/jpgs/pirofitos/Geopetalum%20carbonarius.jpg" alt="Geopetalum carbonarius, hongo pirófito" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Pirófito">Geopetalum carbonarius</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Pyronema">
+                  <img src="recursos/jpgs/pirofitos/pyronema1.jpeg" alt="Pyronema, hongo pirófito" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Pirófito">Pyronema</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Coltricia perennis">
+                  <img src="recursos/jpgs/pirofitos/Coltricia_perennis_a1_%281%29.JPG" alt="Coltricia perennis, hongo pirófito" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Pirófito">Coltricia perennis</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Myxomphalia maura">
+                  <img src="recursos/jpgs/pirofitos/Myxomphalia%20maura.jpeg.webp" alt="Myxomphalia maura, hongo pirófito" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Pirófito">Myxomphalia maura</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Pholiota highlandensis">
+                  <img src="recursos/jpgs/pirofitos/pholiota%20highlandensis.jpeg" alt="Pholiota highlandensis, hongo pirófito" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Pirófito">Pholiota highlandensis</button></figcaption>
+              </figure>
+            </div>
+            <div class="soil-design__gallery-viewer" role="region" aria-label="Foto ampliada" hidden>
+              <button class="soil-design__gallery-back" type="button">← Volver a todas las fotos</button>
+              <figure>
+                <img class="soil-design__gallery-viewer-image" alt="">
+                <figcaption class="soil-design__gallery-viewer-caption"></figcaption>
+              </figure>
+            </div>
+          </details>
         </header>
         <div class="soil-design__copy">
-          <blockquote class="soil-design__quote"><p>“¿Ves esa colonia de hongos?...<br>aquí los quemaron”</p></blockquote>
+          <blockquote class="soil-design__quote"><p>“<span class="soil-design__opening-question">¿</span>Ves esa colonia de hongos?...<br>aquí los quemaron”</p></blockquote>
           <p class="soil-design__body">Una de las buscadoras con las que íbamos nos contó que los hongos suelen aparecer después de dos semanas en el terreno si el clima está húmedo, que si es época seca, se pueden tardar hasta dos meses.</p>
           <p class="soil-design__body">Los hongos de ese día nos revelaron una fosa de personas quemadas.</p>
           <p class="soil-design__body">Les pregunté si siempre se ven, me contestaron que muchas veces solo los encuentran enterrados con ellos pero no porque no se vean dejamos de buscarlos.</p>
         </div>
       </div>
     </section>
-    <section id="seccion-7" class="soil-design soil-design--note soil-design--vegetation" aria-labelledby="vegetation-title" data-progress-label="La vegetación">
+    <section id="seccion-7" class="soil-design soil-design--note soil-design--vegetation soil-design--gallery" aria-labelledby="vegetation-title" data-progress-label="La vegetación">
       <div class="soil-design__layout">
         <header class="soil-design__heading">
           <h2 id="vegetation-title" class="soil-design__title">LA<br>VEGE-<br>TACIÓN</h2>
           <p class="soil-design__subtitle">No saben guardar secretos</p>
+          <span class="soil-design__rule" aria-hidden="true"></span>
+          <details class="soil-design__gallery">
+            <summary><span><span class="soil-design__opening-question">¿</span>Cómo se ven?</span></summary>
+            <div class="soil-design__gallery-grid" data-lenis-prevent>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Amaranthus spp.">
+                  <img src="recursos/jpgs/vegetacion%20come%20nitrogeno/Amaranthus-spp.-Health-Benefits-and-Cultivation-Tips-1.jpg" alt="Amaranthus spp." loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Vegetación asociada al exceso de nitrógeno">Amaranthus spp.</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de ortiga">
+                  <img src="recursos/jpgs/vegetacion%20come%20nitrogeno/ortiga.jpg" alt="Ortiga" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Vegetación asociada al exceso de nitrógeno">Ortiga</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de Leucophyllum frutescens">
+                  <img src="recursos/jpgs/vegetacion%20come%20nitrogeno/Leucophyllum_frutescens_Green_CloudAKACenizo.jpg" alt="Leucophyllum frutescens, cenizo" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Cenizo">Leucophyllum frutescens</button></figcaption>
+              </figure>
+              <figure>
+                <button class="soil-design__gallery-item" type="button" aria-label="Ampliar foto de leucena">
+                  <img src="recursos/jpgs/vegetacion%20come%20nitrogeno/leucena.webp" alt="Leucena" loading="lazy" decoding="async">
+                </button>
+                <figcaption><button class="soil-design__gallery-caption" type="button" data-info="Vegetación asociada al exceso de nitrógeno">Leucena</button></figcaption>
+              </figure>
+            </div>
+            <div class="soil-design__gallery-viewer" role="region" aria-label="Foto ampliada de vegetación" hidden>
+              <button class="soil-design__gallery-back" type="button">← Volver a todas las fotos</button>
+              <figure>
+                <img class="soil-design__gallery-viewer-image" alt="">
+                <figcaption class="soil-design__gallery-viewer-caption"></figcaption>
+              </figure>
+            </div>
+          </details>
         </header>
         <div class="soil-design__copy">
           <blockquote class="soil-design__quote"><p>“Busquemos aquí que está más verde”</p></blockquote>
@@ -94,7 +276,79 @@
         </div>
       </div>
     </section>
-    <section id="denuncia" class="section-placeholder" aria-label="Denuncia" data-progress-label="Denuncia"></section>
+    <section id="participacion" class="soil-design soil-design--note" aria-labelledby="participacion-title" data-progress-label="Participa">
+      <div class="soil-design__layout">
+        <header class="soil-design__heading">
+          <h2 id="participacion-title" class="soil-design__title">Nuestra mirada</h2>
+          <p class="soil-design__subtitle">La denuncia anónima que abre rutas de búsqueda</p>
+        </header>
+        <div class="soil-design__copy">
+          <p class="soil-design__body">Los colectivos de búsqueda reportan que una cantidad importante de las fosas que localizan ya había sido señalada por una denuncia anónima.</p>
+          <p class="soil-design__closing">Aprender a observar y participar puede aportar pistas. Para ellas, cada aviso significa más posibilidades de encontrar.</p>
+        </div>
+      </div>
+    </section>
+    <section id="denuncia" class="contact-directory" aria-labelledby="directory-title" data-progress-label="Denuncia">
+      <div class="contact-directory__layout">
+        <header class="contact-directory__heading">
+          <p class="contact-directory__eyebrow">Red de búsqueda</p>
+          <h2 id="directory-title" class="contact-directory__title">Directorio de colectivos</h2>
+          <label class="contact-directory__filter-label" for="directory-state-filter">Filtrar por estado</label>
+          <select class="contact-directory__filter" id="directory-state-filter" aria-controls="collective-directory">
+            <option value="">Todos los estados</option>
+            <option value="Aguascalientes">Aguascalientes</option>
+            <option value="Baja California">Baja California</option>
+            <option value="Baja California Sur">Baja California Sur</option>
+            <option value="Campeche">Campeche</option>
+            <option value="Chiapas">Chiapas</option>
+            <option value="Chihuahua">Chihuahua</option>
+            <option value="Ciudad de México">Ciudad de México</option>
+            <option value="Coahuila">Coahuila</option>
+            <option value="Colima">Colima</option>
+            <option value="Durango">Durango</option>
+            <option value="Estado de México">Estado de México</option>
+            <option value="Guanajuato">Guanajuato</option>
+            <option value="Guerrero">Guerrero</option>
+            <option value="Hidalgo">Hidalgo</option>
+            <option value="Jalisco">Jalisco</option>
+            <option value="Michoacán">Michoacán</option>
+            <option value="Morelos">Morelos</option>
+            <option value="Nayarit">Nayarit</option>
+            <option value="Nuevo León">Nuevo León</option>
+            <option value="Oaxaca">Oaxaca</option>
+            <option value="Puebla">Puebla</option>
+            <option value="Querétaro">Querétaro</option>
+            <option value="Quintana Roo">Quintana Roo</option>
+            <option value="San Luis Potosí">San Luis Potosí</option>
+            <option value="Sinaloa">Sinaloa</option>
+            <option value="Sonora">Sonora</option>
+            <option value="Tabasco">Tabasco</option>
+            <option value="Tamaulipas">Tamaulipas</option>
+            <option value="Tlaxcala">Tlaxcala</option>
+            <option value="Veracruz">Veracruz</option>
+            <option value="Yucatán">Yucatán</option>
+            <option value="Zacatecas">Zacatecas</option>
+          </select>
+        </header>
+        <div class="contact-directory__content">
+          <p class="contact-directory__empty" id="directory-empty" role="status">Los registros se agregarán cuando compartas la hoja de cálculo.</p>
+          <div class="contact-directory__table-wrap" data-lenis-prevent tabindex="0" aria-label="Tabla de colectivos; desplázate para ver todas las columnas">
+            <table class="contact-directory__table" id="collective-directory">
+              <caption>Colectivos de búsqueda y medios de contacto</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Colectivo</th>
+                  <th scope="col">Contacto</th>
+                  <th scope="col">Medio</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
