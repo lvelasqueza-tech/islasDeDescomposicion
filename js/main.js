@@ -1,10 +1,17 @@
 const snapSections = [...document.querySelectorAll('.horizontal main > section')];
 let lenis;
 let wheelGestureActive = false;
+let wheelGestureDirection = 0;
 let wheelGestureTimer;
 let snapInProgress = false;
 let snapTargetIndex = 0;
 let snapRequestId = 0;
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const duracionTransicionSeccion = 1.6;
+
+function easeOutSine(progress) {
+  return Math.sin(progress * Math.PI / 2);
+}
 
 function nearestSnapSectionIndex() {
   const viewportCenter = lenis.scroll + window.innerWidth / 2;
@@ -25,13 +32,14 @@ function avanzarASeccion(direction) {
   if (nextIndex === currentIndex) return;
 
   const requestId = ++snapRequestId;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = reducedMotionPreference.matches;
   snapInProgress = true;
   lenis.scrollTo(snapSections[nextIndex].offsetLeft, {
-    duration: reducedMotion ? 0 : .9,
-    easing: (progress) => 1 - Math.pow(1 - progress, 4),
+    duration: reducedMotion ? 0 : duracionTransicionSeccion,
+    easing: easeOutSine,
     immediate: reducedMotion,
     lock: true,
+    force: true,
     onComplete: () => {
       if (requestId === snapRequestId) snapInProgress = false;
     },
@@ -53,19 +61,47 @@ function manejarScrollDeRueda(event) {
   event.preventDefault();
   event.stopImmediatePropagation();
   window.clearTimeout(wheelGestureTimer);
-  if (!wheelGestureActive) {
+  const direction = Math.sign(delta);
+  if (!wheelGestureActive || direction !== wheelGestureDirection) {
     wheelGestureActive = true;
-    avanzarASeccion(Math.sign(delta));
+    wheelGestureDirection = direction;
+    avanzarASeccion(direction);
   }
   wheelGestureTimer = window.setTimeout(() => {
     wheelGestureActive = false;
+    wheelGestureDirection = 0;
   }, 260);
 }
 
 window.addEventListener('wheel', manejarScrollDeRueda, { capture: true, passive: false });
 
+function manejarNavegacionConFlechas(event) {
+  if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+  const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (!direction) return;
+
+  const target = event.target;
+  if (target instanceof Element && target.closest(
+    'input, textarea, select, button, [contenteditable="true"], [role="textbox"], '
+      + '[role="combobox"], [data-lenis-prevent], [data-lenis-prevent-wheel], '
+      + '[data-lenis-prevent-touch]',
+  )) {
+    return;
+  }
+
+  event.preventDefault();
+  avanzarASeccion(direction);
+}
+
+document.addEventListener('keydown', manejarNavegacionConFlechas);
+
 lenis = new Lenis({
-  anchors: { duration: 2 },
+  anchors: {
+    duration: reducedMotionPreference.matches ? 0 : duracionTransicionSeccion,
+    easing: easeOutSine,
+    immediate: reducedMotionPreference.matches,
+  },
   orientation: 'horizontal',
   gestureOrientation: 'both', // la rueda vertical mueve el scroll horizontal
 });
@@ -234,10 +270,10 @@ function actualizarCTADeDesplazamiento(scrollActual = lenis.scroll) {
   const rectHeader = document.querySelector('.site-header').getBoundingClientRect();
   const destinoX = window.innerWidth / 2;
   const destinoY = rectHeader.top + rectHeader.height / 2;
-  const estaCondensado = progreso >= .98;
+  const estaCondensado = progreso >= 1;
 
-  scrollHint.style.left = `${ctaStartX + (destinoX - ctaStartX) * progreso}px`;
-  scrollHint.style.top = `${ctaStartY + (destinoY - ctaStartY) * progreso}px`;
+  scrollHint.style.setProperty('--cta-x', `${(destinoX - ctaStartX) * progreso}px`);
+  scrollHint.style.setProperty('--cta-y', `${(destinoY - ctaStartY) * progreso}px`);
   scrollHint.style.setProperty('--cta-progress', progreso);
   scrollHint.classList.toggle('is-hero', !estaCondensado);
   scrollHint.classList.toggle('is-condensed', estaCondensado);
@@ -259,6 +295,8 @@ function prepararCTADeDesplazamiento() {
   const rectPlaceholder = heroCtaPlaceholder.getBoundingClientRect();
   ctaStartX = rectPlaceholder.left + rectPlaceholder.width / 2 + lenis.scroll;
   ctaStartY = rectPlaceholder.top + rectPlaceholder.height / 2;
+  scrollHint.style.left = `${ctaStartX}px`;
+  scrollHint.style.top = `${ctaStartY}px`;
   ctaStartWidth = rectPlaceholder.width;
   ctaStartFontSize = Number.parseFloat(getComputedStyle(heroCtaPlaceholder).fontSize);
   scrollHint.classList.remove('is-hero', 'is-condensed');
@@ -620,8 +658,8 @@ function configurarDirectorioColectivos() {
     const directorioVacio = filas.length === 0;
     mensajeVacio.hidden = !directorioVacio && filasVisibles > 0;
     mensajeVacio.textContent = directorioVacio
-      ? 'Los registros se agregarán cuando compartas la hoja de cálculo.'
-      : `No hay colectivos registrados para ${estadoSeleccionado}.`;
+      ? 'Los\u00a0registros se\u00a0agregarán cuando compartas la\u00a0hoja de\u00a0cálculo.'
+      : `No\u00a0hay colectivos registrados para\u00a0${estadoSeleccionado}.`;
   }
 
   filtro.addEventListener('change', filtrarFilas);
