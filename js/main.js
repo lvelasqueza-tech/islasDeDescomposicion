@@ -645,6 +645,27 @@ function configurarDirectorioColectivos() {
     );
   });
   filas.forEach((fila) => tbody.append(fila));
+  filas.forEach((fila) => {
+    [...fila.cells[2].childNodes].forEach((nodo) => {
+      if (nodo.nodeType !== Node.TEXT_NODE) return;
+
+      const texto = nodo.textContent.trim();
+      if (!texto) return;
+
+      const correo = texto.includes('@')
+        ? texto.replace(/\s+/g, '').replace(/[.,;:!?]+$/, '')
+        : '';
+      const digitos = texto.replace(/\D/g, '');
+      const esCorreo = /^[^\s@]+@[^\s@]+$/.test(correo);
+      const esTelefono = digitos.length >= 7 && /^[\d\s()+.-]+$/.test(texto);
+      if (!esCorreo && !esTelefono) return;
+
+      const enlace = document.createElement('a');
+      enlace.textContent = texto;
+      enlace.href = esCorreo ? `mailto:${correo}` : `tel:${texto.replace(/[^\d+]/g, '')}`;
+      nodo.replaceWith(enlace);
+    });
+  });
 
   function filtrarFilas() {
     const estadoSeleccionado = filtro.value;

@@ -1141,6 +1141,14 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
     --section-gutter: 1.5rem;
   }
 
+  .soil-design {
+    align-items: flex-start;
+  }
+
+  .horizontal .texto-cuerpo {
+    justify-content: flex-start;
+  }
+
   html.mobile-soil-title-aligned .soil-design--gallery {
     align-items: flex-start;
     padding-top: var(--mobile-soil-title-y);
@@ -1194,13 +1202,16 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
   }
 
   #vegetation-title {
-    width: max-content;
-    max-width: none;
-    margin-left: calc(1rem - var(--section-gutter));
-    white-space: nowrap;
+    width: auto;
+    max-width: 100%;
+    white-space: normal;
   }
 
-  #vegetation-title br {
+  #vegetation-title br:first-of-type {
+    display: initial;
+  }
+
+  #vegetation-title br:last-of-type {
     display: none;
   }
 
@@ -1586,6 +1597,15 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
 .contact-directory__table tbody tr:hover {
   background: rgba(234, 234, 234, .06);
 }
+.contact-directory__table a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+.contact-directory__table a:hover,
+.contact-directory__table a:focus-visible {
+  opacity: .75;
+}
 
 .site-footer { padding: 2rem; text-align: center; }
 
@@ -1772,7 +1792,43 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
   }
 
   .contact-directory__layout {
-    height: min(76vh, calc(100vh - var(--walker-safe-clearance) - var(--header-safe-clearance) - 1rem));
+    height: min(82vh, calc(100vh - var(--walker-safe-clearance) - var(--header-safe-clearance) + 3.5rem));
+  }
+
+  .contact-directory__table-wrap {
+    overflow-x: hidden;
+  }
+
+  .contact-directory__table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: .78rem;
+  }
+
+  .contact-directory__table th,
+  .contact-directory__table td {
+    padding: .45rem .2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-directory__table th {
+    font-size: .68rem;
+    letter-spacing: .02em;
+  }
+
+  .contact-directory__table th:nth-child(1),
+  .contact-directory__table td:nth-child(1) {
+    width: 28%;
+  }
+
+  .contact-directory__table th:nth-child(2),
+  .contact-directory__table td:nth-child(2) {
+    width: 40%;
+  }
+
+  .contact-directory__table th:nth-child(3),
+  .contact-directory__table td:nth-child(3) {
+    width: 32%;
   }
 }
 
