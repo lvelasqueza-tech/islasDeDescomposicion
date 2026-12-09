@@ -266,7 +266,7 @@ function actualizarCTADeDesplazamiento(scrollActual = lenis.scroll) {
 
   const progreso = Math.min(Math.max(scrollActual / window.innerWidth, 0), 1);
   const rectHeader = document.querySelector('.site-header').getBoundingClientRect();
-  const destinoX = window.innerWidth * (window.matchMedia('(max-width: 40rem)').matches ? .6 : .5);
+  const destinoX = window.innerWidth * (window.matchMedia('(max-width: 40rem)').matches ? .45 : .5);
   const destinoY = rectHeader.top + rectHeader.height / 2;
   const estabaCondensado = scrollHint.classList.contains('is-condensed');
   const estaCondensado = progreso >= .5;

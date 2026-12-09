@@ -330,6 +330,96 @@ h2 {
   cursor: pointer;
   transition: color .45s ease;
 }
+.header-controls,
+.audio-control {
+  display: flex;
+  align-items: center;
+}
+.header-controls,
+.audio-control { gap: .25rem; }
+.audio-volume {
+  width: 4rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.audio-volume::-webkit-slider-runnable-track {
+  height: 1px;
+  background: currentColor;
+  opacity: .5;
+}
+.audio-volume::-webkit-slider-thumb {
+  width: 8px;
+  height: 8px;
+  margin-top: -3.5px;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.audio-volume::-moz-range-track {
+  height: 1px;
+  border: 0;
+  background: currentColor;
+  opacity: .5;
+}
+.audio-volume::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.audio-volume:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .2rem;
+}
+.audio-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: color .45s ease, opacity .2s ease;
+}
+.audio-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform .2s ease;
+}
+.audio-toggle__waves { display: none; }
+.audio-toggle__muted { display: block; }
+.audio-toggle[aria-pressed="true"] .audio-toggle__waves { display: block; }
+.audio-toggle[aria-pressed="true"] .audio-toggle__muted { display: none; }
+.audio-toggle:hover { opacity: .75; }
+.audio-toggle:hover svg { transform: scale(1.08); }
+.audio-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.audio-toggle:disabled,
+.audio-volume:disabled { cursor: not-allowed; opacity: .45; }
+.audio-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .menu-icon {
   position: relative;
   width: 1rem;
@@ -1594,14 +1684,22 @@ section { padding: 6rem var(--section-gutter); max-width: 960px; margin: 0 auto;
 
   .site-header {
     padding: calc(1rem + env(safe-area-inset-top, 0px))
-      calc(1.5rem + env(safe-area-inset-right, 0px))
+      calc(1rem + env(safe-area-inset-right, 0px))
       1rem
-      calc(1.5rem + env(safe-area-inset-left, 0px));
+      calc(1rem + env(safe-area-inset-left, 0px));
   }
 
   .logo {
-    width: 6.5rem;
+    width: 6rem;
     height: 1.7rem;
+  }
+
+  .audio-volume {
+    width: 2rem;
+  }
+
+  .scroll-hint.is-condensed {
+    font-size: .6rem;
   }
 
   .horizontal .section-progress {

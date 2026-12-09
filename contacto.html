@@ -7,11 +7,25 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <audio id="background-audio" src="audios/fondo.mp3" preload="none" loop></audio>
   <header class="site-header">
     <a class="logo" href="index.html">Islas de&nbsp;Descomposición</a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
-      <span class="menu-icon" aria-hidden="true"><span class="menu-icon__middle"></span></span>
-    </button>
+    <div class="header-controls">
+      <div class="audio-control">
+        <input class="audio-volume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Volumen del audio de fondo">
+        <button class="audio-toggle" type="button" aria-label="Activar audio de fondo" aria-pressed="false" aria-controls="background-audio">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10v4h3l5 4V6l-5 4H4z"></path>
+            <path class="audio-toggle__waves" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11"></path>
+            <path class="audio-toggle__muted" d="m15 10 5 5m0-5-5 5"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon__middle"></span></span>
+      </button>
+    </div>
+    <span class="audio-status" role="status" aria-live="polite"></span>
     <nav id="primary-navigation" class="site-nav" aria-label="Principal">
       <ul>
         <li><a href="index.html#texto">Texto</a></li>
@@ -43,5 +57,6 @@
     <p>&copy; 2027 Islas de&nbsp;Descomposición</p>
   </footer>
   <script src="js/menu.js"></script>
+  <script src="js/audio.js"></script>
 </body>
 </html>
