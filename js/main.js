@@ -181,7 +181,6 @@ const heroInitialY = Number.parseFloat(
 const heroYOffset = Number.parseFloat(
   rootStyles.getPropertyValue('--hero-y-offset'),
 ) * Number.parseFloat(rootStyles.fontSize);
-const distanciaMaxLogo = 500;
 let sectionElements = [];
 let sectionCenters = [];
 let sectionTextElements = [];
@@ -199,7 +198,6 @@ let ctaStartX = 0;
 let ctaStartY = 0;
 let ctaStartWidth = 0;
 let ctaStartFontSize = 0;
-let ctaEndFontSize = 0;
 
 function ajustarGaleriaZonaSegura(section) {
   const gallery = section.querySelector('.soil-design__gallery');
@@ -268,30 +266,34 @@ function actualizarCTADeDesplazamiento(scrollActual = lenis.scroll) {
 
   const progreso = Math.min(Math.max(scrollActual / window.innerWidth, 0), 1);
   const rectHeader = document.querySelector('.site-header').getBoundingClientRect();
-  const destinoX = window.innerWidth / 2;
+  const destinoX = window.innerWidth * (window.matchMedia('(max-width: 40rem)').matches ? .6 : .5);
   const destinoY = rectHeader.top + rectHeader.height / 2;
-  const estaCondensado = progreso >= 1;
+  const estabaCondensado = scrollHint.classList.contains('is-condensed');
+  const estaCondensado = progreso >= .5;
+  const opacidadHome = .4 * (1 - Math.min(progreso / .4, 1));
+  const opacidadCompacta = .4 * Math.min(Math.max((progreso - .5) / .4, 0), 1);
 
-  scrollHint.style.setProperty('--cta-x', `${(destinoX - ctaStartX) * progreso}px`);
-  scrollHint.style.setProperty('--cta-y', `${(destinoY - ctaStartY) * progreso}px`);
-  scrollHint.style.setProperty('--cta-progress', progreso);
+  if (estaCondensado !== estabaCondensado) {
+    scrollHint.style.left = `${estaCondensado ? destinoX : ctaStartX}px`;
+    scrollHint.style.top = `${estaCondensado ? destinoY : ctaStartY}px`;
+    if (estaCondensado) {
+      scrollHint.style.removeProperty('width');
+      scrollHint.style.removeProperty('font-size');
+    } else {
+      scrollHint.style.width = `${ctaStartWidth}px`;
+      scrollHint.style.fontSize = `${ctaStartFontSize}px`;
+    }
+  }
+
   scrollHint.classList.toggle('is-hero', !estaCondensado);
   scrollHint.classList.toggle('is-condensed', estaCondensado);
-
-  if (estaCondensado) {
-    scrollHint.style.removeProperty('width');
-    scrollHint.style.removeProperty('font-size');
-    scrollHint.style.removeProperty('opacity');
-  } else {
-    scrollHint.style.width = `${ctaStartWidth}px`;
-    scrollHint.style.fontSize = `${ctaStartFontSize + (ctaEndFontSize - ctaStartFontSize) * progreso}px`;
-    scrollHint.style.opacity = `${1 - .45 * progreso}`;
-  }
+  scrollHint.style.opacity = `${estaCondensado ? opacidadCompacta : opacidadHome}`;
 }
 
 function prepararCTADeDesplazamiento() {
   if (!scrollHint || !heroCtaPlaceholder) return;
 
+  scrollHint.classList.remove('is-hero', 'is-condensed');
   const rectPlaceholder = heroCtaPlaceholder.getBoundingClientRect();
   ctaStartX = rectPlaceholder.left + rectPlaceholder.width / 2 + lenis.scroll;
   ctaStartY = rectPlaceholder.top + rectPlaceholder.height / 2;
@@ -299,10 +301,9 @@ function prepararCTADeDesplazamiento() {
   scrollHint.style.top = `${ctaStartY}px`;
   ctaStartWidth = rectPlaceholder.width;
   ctaStartFontSize = Number.parseFloat(getComputedStyle(heroCtaPlaceholder).fontSize);
-  scrollHint.classList.remove('is-hero', 'is-condensed');
-  scrollHint.style.removeProperty('font-size');
+  scrollHint.style.width = `${ctaStartWidth}px`;
+  scrollHint.style.fontSize = `${ctaStartFontSize}px`;
   scrollHint.style.removeProperty('opacity');
-  ctaEndFontSize = Number.parseFloat(getComputedStyle(scrollHint).fontSize);
   scrollHint.classList.add('is-hero', 'is-ready');
   actualizarCTADeDesplazamiento();
 }
@@ -310,8 +311,7 @@ function prepararCTADeDesplazamiento() {
 function actualizarLogo(scrollActual) {
   if (!heroLogo || !headerLogoAncla) return;
 
-  // Distancia en px de scroll que dura la transición
-  const progreso = Math.min(Math.max(scrollActual / distanciaMaxLogo, 0), 1);
+  const progreso = Math.min(Math.max(scrollActual / window.innerWidth, 0), 1);
 
   // Coordenadas iniciales según --hero-initial-y
   const inicioX = window.innerWidth * 0.5;
